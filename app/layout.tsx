@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import {Nunito} from "next/font/google";
 import "./globals.css";
+import {Header} from "@/components/shared/header";
 
 const nunito = Nunito({
     subsets: ['cyrillic'],
@@ -24,6 +25,7 @@ export default function RootLayout({
             className={`${nunito.variable} h-full antialiased`}
         >
         <body className={`${nunito.className} min-h-full flex flex-col`}>
+        <Header/>
         <main  className={'min-h-screen'}>
             {children}
         </main>
