@@ -8,3 +8,5 @@ export {Filter} from  "@/components/shared/filter";
 export {FilterCheckbox} from  "@/components/shared/filter-checkbox";
 export {RangeSlider} from "@/components/shared/range-slider";
 export {CheckBoxFiltersGroup} from "@/components/shared/checkbox-filters-group";
+export {ProductCard} from "@/components/shared/product-card";
+export {ProductsGroupList} from "@/components/shared/products-group-list";

@@ -1,4 +1,4 @@
-import {Container, Title, TopBar, Filter} from "@/components/shared";
+import {Container, Title, TopBar, Filter, ProductCard, ProductsGroupList} from "@/components/shared";
 
 
 export default function Home() {
@@ -16,7 +16,9 @@ export default function Home() {
                     </div>
                     {/* Список */}
                     <div className="flex-1">
-                        Список
+                        <div className="flex flex-col gap-16">
+
+                        </div>
                     </div>
                 </div>
             </Container>
