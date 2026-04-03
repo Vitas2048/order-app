@@ -1,3 +1,4 @@
+'use client'
 import {cn} from '@/lib/utils';
 import React from 'react';
 import {Title} from "@/components/shared/title";
@@ -5,13 +6,18 @@ import {FilterCheckbox} from "@/components/shared/filter-checkbox";
 import {Input} from "@/components/ui";
 import {RangeSlider} from "@/components/shared/range-slider";
 import {CheckBoxFiltersGroup} from "@/components/shared/checkbox-filters-group";
+import {useFilterIngredients} from "@/hooks/useFilterIngredients";
 
 interface Props {
     className?: string;
 }
 
 export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) => {
-
+    const { ingredients, loading } = useFilterIngredients();
+    const ingredientsItems = ingredients.map(item => ({
+        text: item.name,
+        value: item.id.toString(),
+    }));
     return (
         <div className={cn('mx-auto max-w-7xl', className)}>
             <Title text={"Фильтрация"} size={'sm'} className={"mb-5 font-bold"}/>
@@ -33,58 +39,9 @@ export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) =>
                 title={" Ингридиенты"}
                 className={"mt-5"}
                 limit={6}
-                defaultItems={[{
-                    text: 'Сырный соус',
-                    value: '1',
-                },
-                    {
-                        text: 'Моццарелла',
-                        value: '2',
-                    },
-                    {
-                        text: 'Чеснок',
-                        value: '3',
-                    },
-                    {
-                        text: 'Солённые огурчики',
-                        value: '4',
-                    },
-                    {
-                        text: 'Красный лук',
-                        value: '5',
-                    },
-                    {
-                        text: 'Томаты',
-                        value: '6',
-                    },]}
-                items={[{
-                    text: 'Сырный соус',
-                    value: '1',
-                },
-                    {
-                        text: 'Моццарелла',
-                        value: '2',
-                    },
-                    {
-                        text: 'Чеснок',
-                        value: '3',
-                    },
-                    {
-                        text: 'Солённые огурчики',
-                        value: '4',
-                    },
-                    {
-                        text: 'Красный лук',
-                        value: '5',
-                    },
-                    {
-                        text: 'Томаты',
-                        value: '6',
-                    },
-                    {
-                        text: 'Чеснок',
-                        value: '3',
-                    },]}
+                defaultItems={ingredientsItems.slice(0, 3)}
+                items={ingredientsItems}
+                loading={loading}
             />
         </div>
     );

@@ -21,10 +21,15 @@ export const SearchInput: React.FC<Props> = ({className}) => {
         setFocused(false);
     });
 
-    useDebounce(() => {
-        Api.products.search(searchQuery).then(items => {
-            setProducts(items)
-        });
+    useDebounce(
+        async () => {
+        try {
+            Api.products.search(searchQuery).then(items => {
+                setProducts(items)
+            });
+        } catch (e) {
+            console.log(e)
+        }
     }, 300, [searchQuery]);
 
     const onClickItem = () => {
