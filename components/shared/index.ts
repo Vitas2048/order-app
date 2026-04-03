@@ -10,3 +10,4 @@ export {RangeSlider} from "@/components/shared/range-slider";
 export {CheckBoxFiltersGroup} from "@/components/shared/checkbox-filters-group";
 export {ProductCard} from "@/components/shared/product-card";
 export {ProductsGroupList} from "@/components/shared/products-group-list";
+export {SearchInput} from "@/components/shared/search-input";

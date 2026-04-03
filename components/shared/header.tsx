@@ -2,8 +2,9 @@ import React from 'react'
 import {cn} from "@/lib/utils";
 import Image from "next/image";
 import {Button} from "@/components/ui";
-import {Container} from "@/components/shared";
+import {Container, SearchInput} from "@/components/shared";
 import {ArrowRight, ShoppingCart, User} from "lucide-react";
+import Link from "next/link";
 
 
 interface Props {
@@ -15,13 +16,20 @@ export const Header: React.FC<Props> = ({className}) => {
         <header className={cn('border border-b', className)}>
             <Container className={'flex items-center justify-between py-8'}>
                 {/* Левая часть */}
-                <div className={"flex items-center gap-4"}>
-                    <Image src='/logo1.png' alt='Logo' width={50} height={50} className={"bg-background"}/>
-                    <div>
-                        <h1 className={"text-2xl uppercase font-black"}>Order App</h1>
-                        <h1 className={"text-sm text-gray-400 leading-3"}>fullstack</h1>
+                <Link href={"/"}>
+                    <div className={"flex items-center gap-4"}>
+                        <Image src='/logo1.png' alt='Logo' width={50} height={50} className={"bg-background"}/>
+                        <div>
+                            <h1 className={"text-2xl uppercase font-black"}>Order App</h1>
+                            <h1 className={"text-sm text-gray-400 leading-3"}>fullstack</h1>
+                        </div>
                     </div>
+                </Link>
+
+                <div className={"mx-10 flex-1"}>
+                    <SearchInput/>
                 </div>
+
                 {/* Правая часть */}
                 <div className="flex items-center gap-3">
                     <Button variant="default" className={"flex items-center gap-1"}>
