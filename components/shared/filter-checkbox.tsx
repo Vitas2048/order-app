@@ -7,7 +7,7 @@ export interface FilterCheckboxProps {
     endAdornment?: React.ReactNode;
     onCheckedChange?: (checked: boolean) => void;
     checked?: boolean;
-    name: string;
+    name?: string;
 }
 
 export const FilterCheckbox: React.FC<FilterCheckboxProps> = ({

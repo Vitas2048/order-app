@@ -10,14 +10,14 @@ type Item = FilterCheckboxProps;
 interface Props {
     title?: string;
     items: Item[];
-    defaultItems: Item[];
+    defaultItems?: Item[];
     limit?: number;
     searchInputPlaceHolder?: string;
     loading?: boolean;
     onClickCheckbox?: (id: string) => void;
     defaultValue?: string[];
     className?: string;
-    selectedIds?: Set<string>;
+    selected?: Set<string>;
     name: string;
 }
 
@@ -31,7 +31,7 @@ export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
                                                                                    loading,
                                                                                    onClickCheckbox,
                                                                                    defaultValue,
-                                                                                   selectedIds,
+                                                                                   selected,
                                                                                    name
 
 
@@ -58,7 +58,7 @@ export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
 
     const list = showAll
         ? items.filter((item) => item.text.toLowerCase().includes(searchValue.toLowerCase()))
-        : defaultItems.slice(0, limit)
+        : (defaultItems || items).slice(0, limit)
 
 
     return (
@@ -79,7 +79,7 @@ export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
                         text={item.text}
                         value={item.value}
                         endAdornment={item.endAdornment}
-                        checked={selectedIds?.has(item.value)}
+                        checked={selected?.has(item.value)}
                         name={name}
                         onCheckedChange={() => onClickCheckbox?.(item.value)}
                     />
