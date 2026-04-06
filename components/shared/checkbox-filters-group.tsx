@@ -14,9 +14,11 @@ interface Props {
     limit?: number;
     searchInputPlaceHolder?: string;
     loading?: boolean;
-    onChange?: (values: string[]) => void;
+    onClickCheckbox?: (id: string) => void;
     defaultValue?: string[];
     className?: string;
+    selectedIds?: Set<string>;
+    name: string;
 }
 
 export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
@@ -27,8 +29,12 @@ export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
                                                                                    searchInputPlaceHolder = 'Поиск...',
                                                                                    className,
                                                                                    loading,
-                                                                                   onChange,
+                                                                                   onClickCheckbox,
                                                                                    defaultValue,
+                                                                                   selectedIds,
+                                                                                   name
+
+
                                                                                }) => {
     const [showAll, setShowAll] = React.useState(false);
     const [searchValue, setSearchValue] = React.useState('');
@@ -73,8 +79,9 @@ export const CheckBoxFiltersGroup: React.FC<React.PropsWithChildren<Props>> = ({
                         text={item.text}
                         value={item.value}
                         endAdornment={item.endAdornment}
-                        checked={false}
-                        onCheckedChange={(ids) => console.log(ids)}
+                        checked={selectedIds?.has(item.value)}
+                        name={name}
+                        onCheckedChange={() => onClickCheckbox?.(item.value)}
                     />
                 )}
             </div>

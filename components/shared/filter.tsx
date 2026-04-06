@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) => {
-    const { ingredients, loading } = useFilterIngredients();
+    const { ingredients, loading, onAddId, selectedIds } = useFilterIngredients();
     const ingredientsItems = ingredients.map(item => ({
         text: item.name,
         value: item.id.toString(),
@@ -23,8 +23,8 @@ export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) =>
             <Title text={"Фильтрация"} size={'sm'} className={"mb-5 font-bold"}/>
             {/*Верхний чекбокс*/}
             <div className="flex flex-col gap-4">
-                <FilterCheckbox text={"Можно готовить"} value={"1"}/>
-                <FilterCheckbox text={"Новинки"} value={"2"}/>
+                <FilterCheckbox name={'sas'} text={"Можно готовить"} value={"1"}/>
+                <FilterCheckbox name={'sas2'} text={"Новинки"} value={"2"}/>
             </div>
             {/*Фильтр*/}
             <div className="mt-5 border-y border-y-neutral-100 py-6 pb-7">
@@ -38,10 +38,13 @@ export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) =>
             <CheckBoxFiltersGroup
                 title={" Ингридиенты"}
                 className={"mt-5"}
-                limit={6}
-                defaultItems={ingredientsItems.slice(0, 3)}
+                name="ingredients"
+                limit={3}
+                defaultItems={ingredientsItems}
                 items={ingredientsItems}
                 loading={loading}
+                onClickCheckbox={onAddId}
+                selectedIds={selectedIds}
             />
         </div>
     );
