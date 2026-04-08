@@ -1,7 +1,6 @@
-import type {Metadata} from "next";
 import {Nunito} from "next/font/google";
 import "./globals.css";
-import {Header} from "@/components/shared/header";
+import {Metadata} from "next";
 
 const nunito = Nunito({
     subsets: ['cyrillic'],
@@ -10,8 +9,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-    title: "Order Service | Main",
-    description: "Fullstack Service",
+    icons: "/logo1.png"
 };
 
 export default function RootLayout({
@@ -20,16 +18,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html
-            lang="en"
-            className={`${nunito.variable} h-full antialiased`}
-        >
-        <body className={`${nunito.className} min-h-full flex flex-col`}>
-        <Header/>
-        <main  className={'min-h-screen'}>
-            {children}
-        </main>
-        </body>
+        <html lang="en">
+        <body className={nunito.className}>{children}</body>
         </html>
     );
 }

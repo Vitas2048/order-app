@@ -1,15 +1,10 @@
-import {useRouter, useSearchParams} from "next/navigation";
+import {useSearchParams} from "next/navigation";
 import React from "react";
 import {useSet} from "react-use";
 
 interface PriceProps {
     priceFrom?: number;
     priceTo?: number;
-}
-
-interface QueryFilters extends PriceProps {
-    sizes: string;
-    ingredients: string;
 }
 
 export interface Filters {
@@ -26,7 +21,6 @@ interface ReturnProps extends Filters {
 
 export const useFilter = (): ReturnProps => {
     const searchParams = useSearchParams();
-    const router = useRouter();
 
     // фильтр ингредиентов
     const [selectedIngredients, {toggle: toogleIngredients}] = useSet(
@@ -36,15 +30,15 @@ export const useFilter = (): ReturnProps => {
         ? searchParams.get('sizes')?.split(',') : []));
     // фильтр цены
     const [prices, setPrices] = React.useState<PriceProps>({
-        priceFrom: Number(searchParams.get('priceFrom')) || 0,
-        priceTo: Number(searchParams.get('priceTo')) || 2000
+        priceFrom: Number(searchParams.get('priceFrom')) || undefined,
+        priceTo: Number(searchParams.get('priceTo')) || undefined
     });
 
     const updatePrice = (name: keyof PriceProps, value: number) => {
-     setPrices((prev) => ({
-         ...prev,
-         [name]: value
-     }));
+        setPrices((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     };
 
     return {

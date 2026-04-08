@@ -47,12 +47,13 @@ export const Filter: React.FC<React.PropsWithChildren<Props>> = ({className}) =>
                 <div className="flex gap-3 mb-5">
                     <Input type="number" placeholder="0" min={0} max={2000} value={String(filters.prices.priceFrom)}
                            onChange={(e) => filters.setPrices('priceFrom', Number(e.target.value))}/>
-                    <Input type="number" min={100} max={2000} defaultValue={500} placeholder="2000"
+                    <Input type="number" min={100} max={2000} placeholder="2000"
                            value={String(filters.prices.priceTo)}
                            onChange={(e) => filters.setPrices('priceTo', Number(e.target.value))}
                     />
                 </div>
-                <RangeSlider min={0} max={2000} step={10} value={[filters.prices.priceFrom || 0, filters.prices.priceTo || 2000]}
+                <RangeSlider min={0} max={2000} step={10}
+                             value={[filters.prices.priceFrom || 0, filters.prices.priceTo || 2000]}
                              onValueChange={updatePrices}
                 />
             </div>
