@@ -1,4 +1,4 @@
-import {Container, Title, TopBar, Filter, ProductsGroupList} from "@/components/shared";
+import {Container, Title, TopBar, Filter, ProductsGroupList} from "@/shared/components/shared";
 import {prisma} from "@/prisma/prisma-client";
 
 
@@ -7,7 +7,7 @@ export default async function Home() {
         include: {
             products: {
                 include: {
-                    ingridients: true,
+                    ingredients: true,
                     items: true
                 }
             }

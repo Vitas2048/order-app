@@ -1,6 +1,6 @@
 import {prisma} from "./prisma-client";
 import {hashSync} from "bcrypt";
-import {categories, ingridients, products} from "@/prisma/constants";
+import {categories, ingredients, products} from "@/prisma/constants";
 
 const randomPrice = (min: number, max: number) => {
     return Math.random() * (max - min) + min;
@@ -30,8 +30,8 @@ async function up() {
     await prisma.category.createMany({
         data: categories
     });
-    await prisma.ingridient.createMany({
-        data: ingridients
+    await prisma.ingredient.createMany({
+        data: ingredients
     })
     await prisma.product.createMany({
         data: products
@@ -42,8 +42,8 @@ async function up() {
             name: "Шаурма классик",
             imageUrl: "https://mf48.ru/wp-content/uploads/2025/01/2.shaurma-s-halapeno-copy.jpg",
             categoryId: 1,
-            ingridients: {
-                connect: ingridients.slice(0, 3)
+            ingredients: {
+                connect: ingredients.slice(0, 7)
             }
         }
     })
@@ -52,8 +52,8 @@ async function up() {
             name: "Шаурма сырная",
             imageUrl: "https://cdn-ru16.foodpicasso.com/assets/2024/10/15/f9683f7cf2eb41f1df81d396a4b92124---jpg_1000x_103c0_convert.jpg",
             categoryId: 1,
-            ingridients: {
-                connect: ingridients.slice(0, 3)
+            ingredients: {
+                connect: ingredients.slice(0, 7)
             }
         }
     })
@@ -62,8 +62,8 @@ async function up() {
             name: "Шаурма BBQ",
             imageUrl: "https://static.tildacdn.com/tild6263-6332-4463-a336-303338396336/_2022-07-24_13253114.png",
             categoryId: 1,
-            ingridients: {
-                connect: ingridients.slice(0, 3)
+            ingredients: {
+                connect: ingredients.slice(0, 7)
             }
         }
     })
@@ -142,7 +142,7 @@ async function up() {
                 productItemId: 1,
                 cartId: 1,
                 quantity: 2,
-                ingridients: {
+                ingredients: {
                     connect: [{id: 1}, {id: 2}]
                 }
             }
@@ -154,7 +154,7 @@ async function down() {
     await prisma.$executeRaw`TRUNCATE TABLE "User" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "Category" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "Product" RESTART IDENTITY CASCADE`;
-    await prisma.$executeRaw`TRUNCATE TABLE "Ingridient" RESTART IDENTITY CASCADE`;
+    await prisma.$executeRaw`TRUNCATE TABLE "Ingredient" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "ProductItem" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "Cart" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "CartItem" RESTART IDENTITY CASCADE`;

@@ -1,6 +1,6 @@
 import {prisma} from "@/prisma/prisma-client";
 import {notFound} from "next/navigation";
-import {Container, GroupVariants, ProductImage, Title} from "@/components/shared";
+import {Container, GroupVariants, ProductImage, Title} from "@/shared/components/shared";
 
 export default async function ProductPage({params}: { params: Promise<{ id: string }> }) {
     const {id} = await params;
@@ -15,7 +15,7 @@ export default async function ProductPage({params}: { params: Promise<{ id: stri
     }
     return <Container className="flex flex-col my-10">
         <div className={'flex flex-1'}>
-            <ProductImage imageUrl={product.imageUrl} size={20}/>
+            <ProductImage imageUrl={product.imageUrl} size={0}/>
 
             <div className={'w-122.5 bg-[#F7F6F5] p-7'}>
                 <Title text={product.name} size={"md"} className={"font-extrabold mb-1"}/>
@@ -35,7 +35,7 @@ export default async function ProductPage({params}: { params: Promise<{ id: stri
                         disabled: true
                     },
                 ]}
-                               selectedValue={"2"}
+                               value={"2"}
                 />
             </div>
         </div>

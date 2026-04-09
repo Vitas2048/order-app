@@ -18,7 +18,7 @@ export const categories = [
         name: "Супы"
     }
 ]
-export const ingridients = [
+export const ingredients = [
     {
         name: "Халапеньо",
         price: 100,
@@ -33,7 +33,35 @@ export const ingridients = [
         name: "Бекон",
         price: 150,
         imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/31/Made20bacon.png"
-    }
+    },
+    {
+        name: "Мясо курицы",
+        price: 150,
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ757HXpt_ahOErIqxiwIOgbdZzaziPr9m1Fw&s"
+    },
+    {
+        name: "Капуста",
+        price: 30,
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRzBHCPzXCj3rFYMf_1uH06Fg6BefMxKA90A&s"
+    },
+    {
+        name: "Сыр",
+        price: 150,
+        imageUrl: "https://syromaniya.ru/upload/iblock/688/7bxrxftyni4v6tj92xero2oa32yli8zi/%D0%91%D0%B5%D0%B7%20%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8-1.jpg"
+    },
+    {
+        name: "Лук",
+        price: 30,
+        imageUrl: "https://img.freepik.com/premium-photo/onion-sliced-white-background_525574-11147.jpg"
+    },
+    {
+        name: "Помидор",
+        price: 30,
+        imageUrl: "https://ecomarket.ru/imgs/products/3366/pomidor-narezka-dolkami---250-g-1.jpg"
+    },
+
+
+
 ]
 export const products = [
     // {

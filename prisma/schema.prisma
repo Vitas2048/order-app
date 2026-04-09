@@ -45,7 +45,7 @@ model Product {
   category Category @relation(fields: [categoryId], references: [id])
   categoryId Int
 
-  ingridients Ingridient[]
+  ingredients Ingredient[]
   items ProductItem[]
 
   createdAt DateTime @default(now())
@@ -62,7 +62,7 @@ model ProductItem {
   cartItems CartItem[]
 }
 
-model Ingridient {
+model Ingredient {
   id Int @id @default(autoincrement())
   name String @unique
   price Int
@@ -91,7 +91,7 @@ model CartItem {
   cart Cart @relation(fields: [cartId], references: [id])
   cartId Int
   quantity Int
-  ingridients Ingridient[]
+  ingredients Ingredient[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
