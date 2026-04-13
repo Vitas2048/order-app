@@ -17,3 +17,6 @@ export * from "@/shared/components/shared/modals";
 export {ChooseSize} from "@/shared/components/shared/choose-size";
 export {ChooseShawarmaSize} from "@/shared/components/shared/modals/choose-shawarma-size-";
 export {Ingredients} from "@/shared/components/shared/ingredients";
+export {CartButton} from "@/shared/components/shared/cart-button";
+export {CartDrawer} from "@/shared/components/shared/cart-drawer";
+export {CartDrawerItem} from "@/shared/components/shared/cart-drawer-item";
