@@ -1,5 +1,9 @@
 import {NextRequest, NextResponse} from "next/server";
 import {prisma} from "@/prisma/prisma-client";
+import crypto from "crypto";
+import {findOrCreateCart} from "@/shared/lib/find-or-create-cart";
+import {CreateCartItemValue} from "@/shared/services/dto/cart.dto";
+import {updateCartTotalAmount} from "@/shared/lib/update-cart-total-amount";
 
 export async function GET(req: NextRequest) {
     try {
@@ -30,7 +34,52 @@ export async function GET(req: NextRequest) {
         })
         return NextResponse.json(userCart);
     } catch (e) {
-        console.log(e);
+        console.log("[CART_GET] Server error", e);
+        return NextResponse.json({error: "Не удалось найти данные"}, {status: 500});
     }
 
+}
+
+export async function POST(req: NextRequest) {
+    try {
+        let token = req.cookies.get("cartToken")?.value;
+        if (!token) {
+            token = crypto.randomUUID();
+        }
+        const data = (await req.json()) as CreateCartItemValue;
+        const userCart = await findOrCreateCart(token);
+        const findCartItem = await prisma.cartItem.findFirst({
+            where: {
+                cartId: userCart.id,
+                productItemId: data.productItemId,
+                ingredients: {every: {id: { in: data.ingredientsIds}}}
+            }
+        })
+        //Если товар уже есть в корзине - делаем + 1
+        if (findCartItem) {
+            await prisma.cartItem.update({
+                where: {
+                    id: findCartItem.id
+                },
+                data: {
+                    quantity: findCartItem.quantity++
+                }
+            });
+        }
+        //Если товара нет в корзине - добавляем
+        await prisma.cartItem.create({
+            data: {
+                cartId: userCart.id,
+                productItemId: data.productItemId,
+                quantity: 1,
+                ingredients: {connect: data.ingredientsIds.map(id => ({id}))}
+            }
+        });
+        const response = NextResponse.json(await updateCartTotalAmount(token));
+        response.cookies.set('cartToken', token);
+        return response
+    } catch (e) {
+        console.log("[CART_POST] Server error", e);
+        return NextResponse.json({error: "Не удалось обработать данные"}, {status: 500});
+    }
 }
