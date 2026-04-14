@@ -13,7 +13,8 @@ interface Props {
     className?: string;
     ingredients: Ingredient[];
     items: ProductItem[];
-    onClickAddCart?: VoidFunction;
+    loading?: boolean;
+    onSubmit: (itemId: number, ingredients: number[]) => void;
 }
 
 export const ChooseShawarmaSize: React.FC<Props> = ({
@@ -21,14 +22,16 @@ export const ChooseShawarmaSize: React.FC<Props> = ({
                                                         name,
                                                         className,
                                                         ingredients,
+                                                        loading,
                                                         items,
-                                                        onClickAddCart
+                                                        onSubmit
                                                     }) => {
 
     const [size, setSize] = React.useState<ShawarmaSize>(0);
     const [selectedIngredients, {toggle: addIngredient}] = useSet(new Set<number>([]))
     const handleClickAdd = () => {
-        onClickAddCart?.();
+        onSubmit(items.filter(item => item.size === size)[0].id,
+            Array.from(selectedIngredients));
     };
 
     const totalPrice = calcPrice(size, selectedIngredients, items, ingredients)
@@ -60,6 +63,7 @@ export const ChooseShawarmaSize: React.FC<Props> = ({
                     </div>
                 </div>
                 <Button
+                    loading={loading}
                     onClick={handleClickAdd}
                     className={"h-[55px] px-10 text-base rounded-[18px] mt-15 w-full max-w-[350px] mx-auto block"}> Добавить
                     в корзину

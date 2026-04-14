@@ -1,6 +1,7 @@
 import {Nunito} from "next/font/google";
 import "./globals.css";
 import {Metadata} from "next";
+import {Toaster} from "react-hot-toast";
 
 const nunito = Nunito({
     subsets: ['cyrillic'],
@@ -19,7 +20,9 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en">
-        <body className={nunito.className}>{children}</body>
+        <body className={nunito.className}>{children}
+        <Toaster/>
+        </body>
         </html>
     );
 }

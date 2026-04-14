@@ -2,7 +2,7 @@ import {NextRequest, NextResponse} from "next/server";
 import {prisma} from "@/prisma/prisma-client";
 import crypto from "crypto";
 import {findOrCreateCart} from "@/shared/lib/find-or-create-cart";
-import {CreateCartItemValue} from "@/shared/services/dto/cart.dto";
+import {CreateCartItemValues} from "@/shared/services/dto/cart.dto";
 import {updateCartTotalAmount} from "@/shared/lib/update-cart-total-amount";
 
 export async function GET(req: NextRequest) {
@@ -46,13 +46,13 @@ export async function POST(req: NextRequest) {
         if (!token) {
             token = crypto.randomUUID();
         }
-        const data = (await req.json()) as CreateCartItemValue;
+        const data = (await req.json()) as CreateCartItemValues;
         const userCart = await findOrCreateCart(token);
         const findCartItem = await prisma.cartItem.findFirst({
             where: {
                 cartId: userCart.id,
                 productItemId: data.productItemId,
-                ingredients: {every: {id: { in: data.ingredientsIds}}}
+                ingredients: {every: {id: { in: data.ingredients}}}
             }
         })
         //Если товар уже есть в корзине - делаем + 1
@@ -65,16 +65,18 @@ export async function POST(req: NextRequest) {
                     quantity: findCartItem.quantity++
                 }
             });
+        } else {
+            //Если товара нет в корзине - добавляем
+            await prisma.cartItem.create({
+                data: {
+                    cartId: userCart.id,
+                    productItemId: data.productItemId,
+                    quantity: 1,
+                    ingredients: {connect: data.ingredients?.map(id => ({id}))}
+                }
+            });
         }
-        //Если товара нет в корзине - добавляем
-        await prisma.cartItem.create({
-            data: {
-                cartId: userCart.id,
-                productItemId: data.productItemId,
-                quantity: 1,
-                ingredients: {connect: data.ingredientsIds.map(id => ({id}))}
-            }
-        });
+
         const response = NextResponse.json(await updateCartTotalAmount(token));
         response.cookies.set('cartToken', token);
         return response

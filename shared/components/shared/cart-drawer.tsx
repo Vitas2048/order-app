@@ -41,14 +41,15 @@ export const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({className,
             <SheetTrigger asChild>{children}</SheetTrigger>
             <SheetContent className={"flex flex-col justify-between pb-0 bg-[#F4F1EE]"}>
                 <SheetHeader>
-                    <SheetTitle>Количество проодуктов в корзиине:  <span className={"font-bold"}>{items.length}</span></SheetTitle>
+                    <SheetTitle>Количество проодуктов в корзиине: <span
+                        className={"font-bold"}>{items.length}</span></SheetTitle>
                 </SheetHeader>
                 <div className={"mt-5 overflow-auto flex-1"}>
-                    <div className={"mb-2"}>
-                        {
-                            items.map((item) => (
+
+                    {
+                        items.map((item) => (
+                            <div key={item.id} className={"mb-2"}>
                                 <CartDrawerItem
-                                    key={item.id}
                                     id={item.id}
                                     imageUrl={item.imageUrl}
                                     name={item.name}
@@ -58,10 +59,11 @@ export const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({className,
                                     onClickCountButton={type => onClickCountButton(item.id, item.quantity, type)}
                                     onClickRemove={() => removeCartItem(item.id)}
                                 />
-                            ))
-                        }
+                            </div>
+                        ))
+                    }
 
-                    </div>
+
                 </div>
 
                 <SheetFooter className={"bg-white p-8"}>

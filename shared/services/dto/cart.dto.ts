@@ -10,7 +10,7 @@ export interface CartDTO extends Cart {
     items: CartItemDTO[];
 }
 
-export interface CreateCartItemValue {
+export interface CreateCartItemValues {
     productItemId: number;
-    ingredientsIds: number[];
+    ingredients: number[];
 }

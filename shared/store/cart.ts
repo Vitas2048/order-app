@@ -1,6 +1,7 @@
-import {create} from "zustand/react";
+import {create} from "zustand";
 import {Api} from "@/shared/services/api-client";
 import {CartStateItem, getCartDetails} from "@/shared/lib";
+import {CreateCartItemValues} from "@/shared/services/dto/cart.dto";
 
 export interface CartState {
     loading: boolean;
@@ -59,6 +60,16 @@ export const useCartStore = create<CartState>((set, get) => ({
             set({loading:false})
         }
     },
-    addCartItem: async (values: any) => {}
+    addCartItem: async (values: CreateCartItemValues) => {
+        try {
+            set({loading: true, error: false});
+            const data = await Api.cart.addCartItem(values);
+            set(getCartDetails(data));
+        } catch (e) {
+            set({error: true, loading: false});
+        } finally {
+            set({loading:false})
+        }
+    }
 
 }));
