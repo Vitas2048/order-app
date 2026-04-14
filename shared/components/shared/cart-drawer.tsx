@@ -17,29 +17,50 @@ import {Button} from "@/shared/components/ui";
 import {ArrowRight} from "lucide-react";
 import {CartDrawerItem} from "@/shared/components/shared";
 import {getTextOfCartItemDetails} from "@/shared/lib";
+import {useCartStore} from "@/shared/store";
+import {useShallow} from "zustand/react/shallow";
 
 interface Props {
     className?: string;
 }
 
 export const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({className, children}) => {
+    const [totalAmount, fetchCartItems, items, updateItemQuantity, removeCartItem] = useCartStore(
+        useShallow(state => [state.totalAmount, state.fetchCartItems, state.items, state.updateItemQuantity, state.removeCartItem])
+    );
+    React.useEffect(() => {
+        fetchCartItems();
+    }, [])
+    const onClickCountButton = (id: number, quantity: number, type: "plus" | "minus") => {
+        const newQuantity = type === 'plus' ? quantity + 1 : quantity - 1;
+        updateItemQuantity(id, newQuantity);
+    }
+
     return (
         <Sheet>
             <SheetTrigger asChild>{children}</SheetTrigger>
             <SheetContent className={"flex flex-col justify-between pb-0 bg-[#F4F1EE]"}>
                 <SheetHeader>
-                    <SheetTitle>В корзине <span className={"font-bold"}>3 товара</span></SheetTitle>
+                    <SheetTitle>Количество проодуктов в корзиине:  <span className={"font-bold"}>{items.length}</span></SheetTitle>
                 </SheetHeader>
                 <div className={"mt-5 overflow-auto flex-1"}>
                     <div className={"mb-2"}>
-                        <CartDrawerItem
-                            id={1}
-                            imageUrl={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiIA82FS6baoc7RV4c8fXfyzEOjra9ldFJ0g&s"}
-                            name={"Саснаы Шаверма"}
-                            price={120}
-                            quantity={1}
-                            details={getTextOfCartItemDetails(1, [{name: "sas"}, {name: "sas2"}])}
-                        />
+                        {
+                            items.map((item) => (
+                                <CartDrawerItem
+                                    key={item.id}
+                                    id={item.id}
+                                    imageUrl={item.imageUrl}
+                                    name={item.name}
+                                    price={item.price}
+                                    quantity={item.quantity}
+                                    details={item.shawarmaSize != null ? getTextOfCartItemDetails(item.shawarmaSize as unknown as string, item.ingredients) : ''}
+                                    onClickCountButton={type => onClickCountButton(item.id, item.quantity, type)}
+                                    onClickRemove={() => removeCartItem(item.id)}
+                                />
+                            ))
+                        }
+
                     </div>
                 </div>
 
@@ -51,7 +72,7 @@ export const CartDrawer: React.FC<React.PropsWithChildren<Props>> = ({className,
                                 <div
                                     className={"flex-1 border-b border-dashed border-b-neutral-200 relative -top-1 mx-2"}/>
                             </span>
-                            <span className={"font-bold text-lg"}>5500 руб.</span>
+                            <span className={"font-bold text-lg"}>{totalAmount} руб.</span>
                         </div>
                         <Link href={"/cart"}>
                             <Button

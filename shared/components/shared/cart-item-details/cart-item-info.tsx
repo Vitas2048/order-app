@@ -2,7 +2,7 @@ import {cn} from '@/shared/lib/utils';
 
 interface Props {
     name: string;
-    details: string[]
+    details: string
 }
 
 export const CartItemInfo: React.FC<Props> = ({name, details}) => {

@@ -7,16 +7,19 @@ import {CountButton} from "./cart-item-details";
 import {Trash2Icon} from "lucide-react";
 
 interface Props extends CartItemProps {
+    onClickCountButton?: (type: "plus" | "minus") => void;
+    onClickRemove?: () => void;
     className?: string;
 }
 
 export const CartDrawerItem: React.FC<Props> = ({
-                                               id,
+                                               onClickRemove,
                                                imageUrl,
                                                name,
                                                price,
                                                quantity,
                                                details,
+                                               onClickCountButton,
                                                className
                                            }) => {
     return (
@@ -27,11 +30,11 @@ export const CartDrawerItem: React.FC<Props> = ({
                 <CartItem.Info details={details} name={name}/>
                 <hr className={"my-3"}/>
                 <div className={"flex items-center justify-between"}>
-                    <CountButton onClick={type => console.log(type)} value={quantity}/>
+                    <CountButton onClick={onClickCountButton} value={quantity}/>
                     <div className={"flex items-center gap-3"}>
                         <CartItem.Price value={price}/>
                         <Trash2Icon className={"text-gray-400 cursor-pointer hover:text-gray-600"}
-                                    size={16}>Удалить</Trash2Icon>
+                                    size={16} onClick={onClickRemove}>Удалить</Trash2Icon>
                     </div>
                 </div>
             </div>

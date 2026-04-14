@@ -1,3 +1,5 @@
+'use client';
+
 import React from "react";
 import {cn} from "@/shared/lib/utils";
 import {ArrowRight, ShoppingCart} from "lucide-react";
@@ -19,8 +21,7 @@ export const CartButton: React.FC<Props> = ({className}) => {
                   <b>0</b>
               </div>
               <ArrowRight
-                  className="w-5 absolute right-5 transition duration-300
-                   -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0"/>
+                  className="w-5 absolute right-5 transition duration-300 -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0"/>
           </Button>
       </CartDrawer>
 );
