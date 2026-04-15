@@ -20,3 +20,5 @@ export {Ingredients} from "@/shared/components/shared/ingredients";
 export {CartButton} from "@/shared/components/shared/cart-button";
 export {CartDrawer} from "@/shared/components/shared/cart-drawer";
 export {CartDrawerItem} from "@/shared/components/shared/cart-drawer-item";
+export {ProductForm} from "@/shared/components/shared/product-form";
+
