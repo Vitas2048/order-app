@@ -20,7 +20,7 @@ export const ChooseProductModal: React.FC<Props> = ({className, product}) => {
             <DialogContent className={cn(
                 "p-0 w-[1000px] max-w-[1060px] min-h-[500px] bg-white overflow-hidden flex flex-col !max-w-[1060px]",
                 className)}>
-                <ProductForm product={product} onSubmit={() => router.back()}/>
+                <ProductForm product={product} onSubmit1={() => router.back()}/>
                 <DialogTitle className="sr-only"/>
             </DialogContent>
         </Dialog>

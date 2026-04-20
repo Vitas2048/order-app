@@ -52,8 +52,11 @@ export async function POST(req: NextRequest) {
             where: {
                 cartId: userCart.id,
                 productItemId: data.productItemId,
-                ingredients: {every: {id: { in: data.ingredients}}}
-            }
+                ingredients: {
+                    every: {id: {in: data.ingredients}}
+                }
+            },
+
         })
         //Если товар уже есть в корзине - делаем + 1
         if (findCartItem) {
@@ -62,7 +65,7 @@ export async function POST(req: NextRequest) {
                     id: findCartItem.id
                 },
                 data: {
-                    quantity: findCartItem.quantity++
+                    quantity: findCartItem.quantity + 1
                 }
             });
         } else {

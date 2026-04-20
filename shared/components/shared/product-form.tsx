@@ -10,11 +10,11 @@ import {ChooseSize} from "@/shared/components/shared/choose-size";
 interface Props {
     product: ProductWithRelations;
     className?: string;
-    onSubmit: VoidFunction;
+    onSubmit1?: VoidFunction;
 }
 
 
-export const ProductForm: React.FC<Props> = ({product, className, onSubmit}) => {
+export const ProductForm: React.FC<Props> = ({product, className, onSubmit1}) => {
 
     const addCartItem = useCartStore(state => state.addCartItem)
     const cartLoading = useCartStore(state => state.loading)
@@ -22,7 +22,7 @@ export const ProductForm: React.FC<Props> = ({product, className, onSubmit}) => 
     const firstItem = product.items[0];
     const isShwaramaForm = Boolean(firstItem.size != null);
 
-    const _onSubmit = async (productItemId?: number, ingredients?: number[]) => {
+    const onSubmit = async (productItemId?: number, ingredients?: number[]) => {
         try {
             const itemId = productItemId ?? firstItem.id;
             await addCartItem({
@@ -30,7 +30,7 @@ export const ProductForm: React.FC<Props> = ({product, className, onSubmit}) => 
                 ingredients
             });
             toast.success(`${product.name} добавлен в корзину`);
-            onSubmit();
+            onSubmit1?.();
         } catch (e) {
             toast.error("Не удалось добавить в корзину");
             console.error(e)
@@ -43,11 +43,11 @@ export const ProductForm: React.FC<Props> = ({product, className, onSubmit}) => 
             name={product.name}
             ingredients={product.ingredients}
             items={product.items}
-            onSubmit={_onSubmit}
+            onSubmit={onSubmit}
             loading={cartLoading}
         />
     }
-    return <ChooseSize onSubmit={_onSubmit}
+    return <ChooseSize onSubmit={onSubmit}
                        price={firstItem.price}
                        imageUrl={product.imageUrl}
                        name={product.name}

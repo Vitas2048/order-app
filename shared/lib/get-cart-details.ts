@@ -25,11 +25,12 @@ export const getCartDetails = (data: CartDTO): ReturnProps => {
         imageUrl: item.productItem.product.imageUrl,
         price: calcCartItemTotal(item),
         shawarmaSize: item.productItem.size,
+        disabled: false,
         ingredients: item.ingredients.map((i) => ({
             name: i.name,
             price: i.price
         }))
-    }))
+    })) as CartStateItem[]
     return {
         items,
         totalAmount: data.totalAmount,

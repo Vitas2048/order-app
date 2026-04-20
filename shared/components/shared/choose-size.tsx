@@ -9,7 +9,7 @@ interface Props {
     price: number
     className?: string;
     loading?: boolean;
-    onSubmit: () => void;
+    onSubmit?: VoidFunction;
 }
 
 export const ChooseSize: React.FC<Props> = ({
