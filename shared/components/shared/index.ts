@@ -34,6 +34,8 @@ export {CheckoutPersonal} from "./checkout/checkout-personal";
 export {CheckoutAddress} from "./checkout/checkout-address";
 export * from "../../const/checkout-forms-schema";
 export {AdressInput} from "./adress-input";
+export {PayOrderTemplate} from "./email-temp/pay-order";
+
 
 
 

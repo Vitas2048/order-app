@@ -1,6 +1,9 @@
-'use client';
 'use no memo';
+'use client';
 
+
+import toast from "react-hot-toast";
+import {createOrder} from "@/app/actions";
 import {
     CheckoutCart,
     CheckoutSideBar,
@@ -13,8 +16,10 @@ import {
 import {UseCart} from "@/shared/hooks";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {FormProvider, useForm} from "react-hook-form";
+import React from "react";
 
 export default function CheckoutPage() {
+    const [submitting, setSubmitting] = React.useState(false);
     const {totalAmount, items, onClickCountButton, removeCartItem, loading} = UseCart();
     const form = useForm<CheckoutFormValues>({
         resolver: zodResolver(checkoutFormsSchema),
@@ -28,8 +33,24 @@ export default function CheckoutPage() {
         }
     });
 
-    const onSubmit = (data: CheckoutFormValues) => {
-        console.log(data);
+    const onSubmit = async (data: CheckoutFormValues) => {
+        try {
+            setSubmitting(true);
+            const url = await createOrder(data);
+            toast.success('Заказ создан, переход на оплату', {
+                icon: '✅'
+            });
+            if (url) {
+                location.href = url;
+            }
+        } catch (error) {
+            console.log(error);
+            toast.error('Не удалось создать заказ', {
+                icon: '⚠️'
+            });
+            console.log(error);
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -51,7 +72,7 @@ export default function CheckoutPage() {
 
                         {/* Правая часть*/}
                         <div className={"w-112.5"}>
-                            <CheckoutSideBar totalAmount={totalAmount} loading={loading}/>
+                            <CheckoutSideBar totalAmount={totalAmount} loading={loading || submitting}/>
                         </div>
                     </div>
                 </form>

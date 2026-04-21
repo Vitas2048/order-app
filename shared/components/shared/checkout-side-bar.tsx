@@ -1,7 +1,5 @@
 import React from "react";
 import {cn} from "@/shared/lib/utils";
-import {useCategoryStore} from "@/shared/store/category";
-import {Category} from "@prisma/client";
 import { WhiteBlock } from "./white-block";
 import {CheckoutItemDetails} from "@/shared/components/shared/checkout-item-details";
 import {ArrowRight, Package, Percent, Truck} from "lucide-react";
@@ -16,7 +14,7 @@ interface Props {
 const TAXES = 15;
 const DELIVERY = 250;
 
-export const CheckoutSideBar: React.FC<Props> =  ({ className, totalAmount, loading}) => {
+export const CheckoutSideBar: React.FC<Props> =  ({ className, totalAmount, loading }) => {
     const  tax = (totalAmount * TAXES / 100);
     const finalAmount = totalAmount + tax + DELIVERY;
     return (
