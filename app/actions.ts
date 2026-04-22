@@ -4,7 +4,7 @@ import {CheckoutFormValues} from "@/shared/const/checkout-forms-schema";
 import {prisma} from "@/prisma/prisma-client";
 import {OrderStatus} from "@prisma/client";
 import {cookies} from "next/headers";
-import {sendEmail} from "@/shared/lib";
+import {createPayment, sendEmail} from "@/shared/lib";
 import {PayOrderTemplate} from "@/shared/components/shared";
 import React from "react";
 
@@ -34,12 +34,14 @@ export async function createOrder(data: CheckoutFormValues) {
                 token,
             },
         });
+
         if (!cart) {
             throw new Error('Cart not found');
         }
         if (cart?.totalAmount === 0) {
             throw new Error('Cart is empty');
         }
+
         // Создание заказа
         const order = await prisma.order.create({
             data: {
@@ -70,13 +72,37 @@ export async function createOrder(data: CheckoutFormValues) {
             }
         });
 
+        //Создание платежа
+        const paymentData = await createPayment({
+            orderId: order.id,
+            amount: order.totalAmount,
+            description: 'Order Service | Оплата заказа #' + order.id
+        });
+
+        if (!paymentData) {
+            throw new Error('Payment not created');
+        }
+
+        //Обновление заказа с оплатой
+        await prisma.order.update({
+            where: {
+                id: order.id
+            },
+            data: {
+                paymentId: paymentData.id
+            }
+        })
+
+        // Ссылка на оплату
+        const paymentUrl = paymentData.confirmation.confirmation_url;
+
         await sendEmail(data.email, 'Order Service | Оплата заказа #' + order.id, React.createElement(PayOrderTemplate, {
                 orderId: order.id,
                 totalAmount: order.totalAmount,
-                paymentUrl: "https://github.com/Vitas2048/order-app"
+                paymentUrl
             })
         );
-        return "https://github.com/Vitas2048/order-app"
+        return paymentUrl;
     } catch (error) {
         console.log('[CREATEORDER] Server Error' + error);
     }
