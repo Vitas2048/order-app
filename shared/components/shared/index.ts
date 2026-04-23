@@ -1,5 +1,5 @@
 export {Container} from "@/shared/components/shared/container";
-export {Header} from "@/shared/components/shared/header";
+export {default as Header} from "@/shared/components/shared/header"
 export {Title} from "@/shared/components/shared/title";
 export {SortPopup} from "@/shared/components/shared/sort-popup";
 export {TopBar} from "@/shared/components/shared/top-bar";
@@ -35,6 +35,9 @@ export {CheckoutAddress} from "./checkout/checkout-address";
 export * from "../../const/checkout-forms-schema";
 export {AdressInput} from "./adress-input";
 export {PayOrderTemplate} from "./email-temp/pay-order";
+export {ProfileButton} from "./profile-button";
+export {InfoBlock} from "./inf-block";
+export {ProfileForm} from "./profile-form";
 
 
 

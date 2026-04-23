@@ -3,9 +3,7 @@
 import React from 'react'
 import {cn} from "@/shared/lib/utils";
 import Image from "next/image";
-import {Button} from "@/shared/components/ui";
-import {CartButton, Container, SearchInput} from "@/shared/components/shared/index";
-import {User} from "lucide-react";
+import {AuthModal, CartButton, Container, ProfileButton, SearchInput} from "@/shared/components/shared/index";
 import Link from "next/link";
 import {useSearchParams} from "next/navigation";
 import toast from "react-hot-toast";
@@ -17,10 +15,11 @@ interface Props {
     hasCart?: boolean;
 }
 
-export const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = true}) => {
+const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = true}) => {
+    const [openAuthModal, setOpenAuthModal] = React.useState(false);
     const searchParams = useSearchParams();
     React.useEffect(() => {
-        if(searchParams.has('paid')) {
+        if (searchParams.has('paid')) {
             toast.success("Заказ оплачен!")
         }
     }, []);
@@ -38,7 +37,7 @@ export const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = 
                     </div>
                 </Link>
 
-                {hasSearch &&(
+                {hasSearch && (
                     <div className={"mx-10 flex-1"}>
                         <SearchInput/>
                     </div>
@@ -47,9 +46,8 @@ export const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = 
 
                 {/* Правая часть */}
                 <div className="flex items-center gap-3">
-                    <Button variant="default" className={"flex items-center gap-1"}>
-                        <User size={16}/>Войти
-                    </Button>
+                    <AuthModal open={openAuthModal} onClose={() => setOpenAuthModal(false)}/>
+                    <ProfileButton onClickSignIn={() => setOpenAuthModal(true)}/>
                     <div>
                         {hasCart && (
                             <CartButton/>
@@ -60,3 +58,4 @@ export const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = 
         </header>
     );
 };
+export default Header
