@@ -17,8 +17,12 @@ import {UseCart} from "@/shared/hooks";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {FormProvider, useForm} from "react-hook-form";
 import React from "react";
+import {Api} from "@/shared/services/api-client";
+import {useSession} from "next-auth/react";
+
 
 export default function CheckoutPage() {
+    const {data: session} = useSession();
     const [submitting, setSubmitting] = React.useState(false);
     const {totalAmount, items, onClickCountButton, removeCartItem, loading} = UseCart();
     const form = useForm<CheckoutFormValues>({
@@ -32,6 +36,20 @@ export default function CheckoutPage() {
             comment: "",
         }
     });
+
+    React.useEffect(() => {
+        async function fetchUserInfo() {
+            const data = await Api.auth.getMe();
+            const [firstName, lastName] = data.fullName.split(' ');
+
+            form.setValue('firstName', firstName);
+            form.setValue('lastName', lastName);
+            form.setValue('email', data.email);
+        }
+        if(session) {
+            fetchUserInfo()
+        }
+    }, [session]);
 
     const onSubmit = async (data: CheckoutFormValues) => {
         try {

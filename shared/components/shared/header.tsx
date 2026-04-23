@@ -19,9 +19,14 @@ const Header: React.FC<Props> = ({className, hasSearch = true, hasCart = true}) 
     const [openAuthModal, setOpenAuthModal] = React.useState(false);
     const searchParams = useSearchParams();
     React.useEffect(() => {
+        let toastMessage = "";
         if (searchParams.has('paid')) {
-            toast.success("Заказ оплачен!")
+            toastMessage = "Заказ оплачен!";
         }
+        if (searchParams.has("verified")) {
+            toastMessage = "Регистрация прола укспешно"
+        }
+        if (toastMessage != '') toast.success(toastMessage);
     }, []);
     return (
         <header className={cn('border-b', className)}>

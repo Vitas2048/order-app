@@ -38,6 +38,8 @@ export {PayOrderTemplate} from "./email-temp/pay-order";
 export {ProfileButton} from "./profile-button";
 export {InfoBlock} from "./inf-block";
 export {ProfileForm} from "./profile-form";
+export {VerificationUserTemplate} from "./email-temp/verification-user";
+
 
 
 

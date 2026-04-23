@@ -5,6 +5,7 @@ import {Button, Dialog} from "@/shared/components";
 import {DialogContent, DialogTitle} from "@/shared/components/ui/dialog";
 import {signIn} from "next-auth/react";
 import {LoginForm} from "@/shared/components/shared/modals/auth/forms/login-forms";
+import {RegisterForm} from "@/shared/components/shared/modals/auth/forms/register-form";
 
 
 interface Props {
@@ -25,7 +26,7 @@ export const AuthModal: React.FC<Props> = ({open, onClose}) => {
         <Dialog open={open} onOpenChange={handleClose}>
             <DialogContent className={"w-[450px] bg-white p-10"}>
                 {
-                    type === 'login' ? <LoginForm onClose={handleClose} /> : <h1>Register</h1>
+                    type === 'login' ? <LoginForm onClose={handleClose} /> : <RegisterForm onClose={handleClose}/>
                 }
                 <hr/>
                 <div className={"flex gap-2"}>
@@ -41,6 +42,7 @@ export const AuthModal: React.FC<Props> = ({open, onClose}) => {
                         className="gap-2 h-12 p-2 flex-1">
                         <img className="w-6 h-6" src="https://github.githubassets.com/favicons/favicon.svg" />
                         GitHub
+                        <DialogTitle className="sr-only"/>
                     </Button>
 
                     <Button
