@@ -4,9 +4,14 @@ import {prisma} from "@/prisma/prisma-client";
 import {compare, hashSync} from "bcrypt";
 import {UserRole} from "@prisma/client";
 import {AuthOptions} from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
 
 export const authOptions: AuthOptions = {
     providers: [
+        GoogleProvider({
+            clientId: process.env.GOOGLE_ID || "",
+            clientSecret: process.env.GOOGLE_SECRET || "",
+        }),
         GitHubProvider({
             clientId: process.env.GITHUB_ID || "",
             clientSecret: process.env.GITHUB_SECRET || "",
