@@ -148,6 +148,67 @@ async function up() {
             }
     })
 
+    await prisma.story.createMany({
+        data: [
+            {
+                previewImageUrl:
+                    'https://i.pinimg.com/736x/5d/af/75/5daf75b5bac62fc93618e6dd07eb0aaf.jpg',
+            },
+            {
+                previewImageUrl:
+                    'https://i.pinimg.com/736x/af/e7/f4/afe7f4346a4183ec1f50042c7ddebdc4.jpg',
+            },
+            {
+                previewImageUrl:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKPp0bWC7EvXUfzhC6cYIpkrCuR9E4hAVh8A&s',
+            },
+            {
+                previewImageUrl:
+                    'https://avatars.mds.yandex.net/get-shedevrum/11511289/a4fedf13bb5011ee862d22d0c3bbf3a3/orig',
+            },
+            {
+                previewImageUrl:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGMTATfFyd5_EJZiChkR4gSBHXHJm_5cCzsQ&s',
+            },
+            {
+                previewImageUrl:
+                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR20BQilnIafnw-o4NN7x5U_J-TUxWJlrgK8Q&s',
+            },
+        ],
+    });
+
+    await prisma.storyItem.createMany({
+        data: [
+            {
+                storyId: 1,
+                sourceUrl:
+                    'https://www.med-practic.com/uploades/folder_8/20181408172828214.jpg',
+            },
+            {
+                storyId: 2,
+                sourceUrl:
+                    'https://don24.ru/uploads/2023/01/%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5-Hc_Zp4jNi48Otsxj2gv1L9dBa4mdBDsK/%D1%88%D0%B0%D1%83%D1%80%D0%BC%D0%B0-tmWc1K72ESD2GyrpAbcPY0QRJgUTJQ4G.jpg',
+            },
+            {
+                storyId: 3,
+                sourceUrl:
+                    'https://cs14.pikabu.ru/post_img/big/2021/10/08/0/1633640430132180477.jpg',
+            },
+            {
+                storyId: 4,
+                sourceUrl:
+                    'https://cool.klev.club/uploads/posts/2025-05/707/thumbs/shaurma_1_a593ec6b.jpg',
+            },
+            {
+                storyId: 5,
+                sourceUrl:
+                    'https://pozdravims.ru/wp-content/uploads/2026/03/kartinka-s-dnyom-shaurmy.jpg',
+            },
+        ],
+    });
+
+
+
 }
 
 async function down() {
@@ -158,6 +219,8 @@ async function down() {
     await prisma.$executeRaw`TRUNCATE TABLE "ProductItem" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "Cart" RESTART IDENTITY CASCADE`;
     await prisma.$executeRaw`TRUNCATE TABLE "CartItem" RESTART IDENTITY CASCADE`;
+    await prisma.$executeRaw`TRUNCATE TABLE "StoryItem" RESTART IDENTITY CASCADE`;
+    await prisma.$executeRaw`TRUNCATE TABLE "Story" RESTART IDENTITY CASCADE`;
 }
 
 async function main() {

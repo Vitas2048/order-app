@@ -1,4 +1,4 @@
-import {Container, Title, TopBar, Filter, ProductsGroupList} from "@/shared/components/shared";
+import {Container, Title, TopBar, Filter, ProductsGroupList, Stories} from "@/shared/components/shared";
 import {findShawarmas, GetSearchParams} from "@/shared/lib/find-shawarmas";
 
 
@@ -10,6 +10,7 @@ export default async function Home( {searchParams}: {searchParams: GetSearchPara
                 <Title text={"Вся Еда"} size={"lg"} className={"font-extrabold"}/>
             </Container>
             <TopBar categories={categories.filter((cats) => cats.products.length > 0)}/>
+            <Stories/>
             <Container className={"mt-10 pb-14"}>
                 <div className={"flex gap-15"}>
                     {/* Фильтр*/}

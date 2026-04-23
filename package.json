@@ -38,6 +38,7 @@
     "react-dom": "19.2.4",
     "react-hook-form": "^7.55.0",
     "react-hot-toast": "^2.6.0",
+    "react-insta-stories": "^2.8.0",
     "react-use": "^17.6.0",
     "resend": "^6.12.2",
     "shadcn": "^4.1.1",

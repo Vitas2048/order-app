@@ -39,7 +39,7 @@ export {ProfileButton} from "./profile-button";
 export {InfoBlock} from "./inf-block";
 export {ProfileForm} from "./profile-form";
 export {VerificationUserTemplate} from "./email-temp/verification-user";
-
+export {Stories} from "./stories";
 
 
 
