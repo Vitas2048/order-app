@@ -3,7 +3,7 @@ import {prisma} from "@/prisma/prisma-client";
 import {updateCartTotalAmount} from "@/shared/lib/update-cart-total-amount";
 import {NextRequest, NextResponse} from "next/server";
 
-export async function PATCH(req: NextRequest, {params}: {params: {id: string}}) {
+export async function PATCH(req: NextRequest, {params}: {params: Promise<{id: string}>}) {
     try {
 
         const {id: idStr} = await params;
@@ -39,7 +39,7 @@ export async function PATCH(req: NextRequest, {params}: {params: {id: string}}) 
         return NextResponse.json({error: "Ошибка с данными в корзине"}, {status: 500});
     }
 }
-export async function DELETE(req: NextRequest, {params}: {params: {id: String}}) {
+export async function DELETE(req: NextRequest, {params}: {params: Promise<{id: string}>}) {
     try {
         const {id: idStr} = await params;
         const id = Number(idStr);
