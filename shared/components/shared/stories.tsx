@@ -31,7 +31,7 @@ export const Stories: React.FC<Props> = ({className}) => {
     }
     return (
         <>
-            <Container className={cn(className, "flex items-center justify-between gap-1 my-10 bg-black/80")}>
+            <Container className={cn(className, "flex items-center justify-between gap-1 my-10")}>
                 {
                     stories.length === 0 &&
                     [...Array(6)].map((_, index) => (
