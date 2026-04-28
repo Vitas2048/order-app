@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:18.3
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
+    ports:
+      - 5432:5432
+    volumes:
+      - db-data:/var/lib/postgresql/18/docker
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.4.2
+    depends_on:
+      - db
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+    ports:
+      - 3001:3000
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  grafana-data:
